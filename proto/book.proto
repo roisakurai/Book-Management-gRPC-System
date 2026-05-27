@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package book;
+
+option go_package = "book-management-grpc/proto/bookpb";
+
+service AuthService {
+  rpc Register(RegisterRequest) returns (AuthResponse);
+  rpc Login(LoginRequest) returns (AuthResponse);
+}
+
+service BookService {
+  rpc CreateBook(CreateBookRequest) returns (BookResponse);
+  rpc GetBooks(Empty) returns (BooksResponse);
+  rpc GetBookByID(BookIDRequest) returns (BookResponse);
+  rpc UpdateBook(UpdateBookRequest) returns (BookResponse);
+  rpc DeleteBook(BookIDRequest) returns (DeleteResponse);
+}
+
+service BorrowService {
+  rpc BorrowBook(BorrowBookRequest) returns (BorrowResponse);
+  rpc ReturnBook(ReturnBookRequest) returns (BorrowResponse);
+  rpc GetBorrowedBooks(Empty) returns (BorrowedBooksResponse);
+}
+
+message Empty {}
+
+message RegisterRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message AuthResponse {
+  string token = 1;
+  string message = 2;
+}
+
+message CreateBookRequest {
+  string title = 1;
+  string author = 2;
+  string published_date = 3;
+}
+
+message UpdateBookRequest {
+  string id = 1;
+  string title = 2;
+  string author = 3;
+  string published_date = 4;
+}
+
+message BookIDRequest {
+  string id = 1;
+}
+
+message BookResponse {
+  string id = 1;
+  string title = 2;
+  string author = 3;
+  string published_date = 4;
+  string status = 5;
+  string user_id = 6;
+}
+
+message BooksResponse {
+  repeated BookResponse books = 1;
+}
+
+message DeleteResponse {
+  string message = 1;
+}
+
+message BorrowBookRequest {
+  string book_id = 1;
+}
+
+message ReturnBookRequest {
+  string book_id = 1;
+}
+
+message BorrowResponse {
+  string message = 1;
+}
+
+message BorrowedBookResponse {
+  string id = 1;
+  string book_id = 2;
+  string user_id = 3;
+  string borrowed_date = 4;
+  string return_date = 5;
+}
+
+message BorrowedBooksResponse {
+  repeated BorrowedBookResponse borrowed_books = 1;
+}

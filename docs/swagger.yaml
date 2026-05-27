@@ -1,0 +1,76 @@
+openapi: 3.0.0
+info:
+  title: Book Management gRPC API
+  version: 1.0.0
+  description: Dokumentasi service gRPC untuk sistem manajemen buku.
+
+servers:
+  - url: https://p3-gc02-158772468608.asia-southeast2.run.app
+
+paths:
+  /book.AuthService/Register:
+    post:
+      summary: Register user
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Register success
+
+  /book.AuthService/Login:
+    post:
+      summary: Login user
+      responses:
+        "200":
+          description: Login success
+
+  /book.BookService/CreateBook:
+    post:
+      summary: Create book
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Book created
+
+  /book.BookService/GetBooks:
+    post:
+      summary: Get all books
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of books
+
+  /book.BorrowService/BorrowBook:
+    post:
+      summary: Borrow book
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Book borrowed
+
+  /book.BorrowService/ReturnBook:
+    post:
+      summary: Return book
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Book returned
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
